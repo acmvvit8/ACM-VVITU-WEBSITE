@@ -1,8 +1,8 @@
-import { defineCliConfig } from 'sanity/cli';
+﻿const { defineCliConfig } = require('sanity/cli');
 
-export default defineCliConfig({
+module.exports = defineCliConfig({
   api: {
-    projectId: process.env.kaldn5j4,
-    dataset: process.env.SANITY_STUDIO_DATASET || 'production',
+    projectId: 'qfftxh6q',
+    dataset: 'production',
   },
 });
