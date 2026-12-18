@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useCms } from '../lib/CmsContext.jsx';
+import { getHttpsUrl } from '../lib/safeUrls.js';
 
 const MN = 'JANUARY,FEBRUARY,MARCH,APRIL,MAY,JUNE,JULY,AUGUST,SEPTEMBER,OCTOBER,NOVEMBER,DECEMBER'.split(',');
 const DAYS = 'Sun,Mon,Tue,Wed,Thu,Fri,Sat'.split(',');
@@ -85,9 +86,9 @@ export default function Calendar() {
                 {(v.startTime || v.endTime) && <span> · {[v.startTime, v.endTime].filter(Boolean).join(' – ')}</span>}
                 {v.location && <span> · {v.location}</span>}
                 {v.description && <p style={{ marginTop: 6, fontSize: 14 }}>{v.description}</p>}
-                {v.link && (
+                {getHttpsUrl(v.link) && (
                   <p style={{ marginTop: 6, fontSize: 14 }}>
-                    <a href={v.link} target="_blank" rel="noopener noreferrer">More details →</a>
+                    <a href={getHttpsUrl(v.link)} target="_blank" rel="noopener noreferrer">More details →</a>
                   </p>
                 )}
               </div>

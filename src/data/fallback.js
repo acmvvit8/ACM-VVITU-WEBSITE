@@ -5,27 +5,11 @@
 // documents in Sanity, those REPLACE the defaults for that type.
 // (studio/scripts/seed-data.js holds the same data to import it into Sanity.)
 // ---------------------------------------------------------------------------
-import { YRS } from './content.js';
-
-const ACM_NAMES = 'Sravya P,Aarav Kumar,Harsha V,Divya S,Rohith Varma,Sneha K,Karthik R,Ananya D,Vikram S,Pooja T'.split(',');
-const ACMW_NAMES = 'Sahana R,Nandini K,Priya M,Keerthi S,Swetha T,Anjali P,Manasa V,Tejaswini L,Pavani G,Likhitha D'.split(',');
-
-const members = (names, type, prefix) =>
-  names.map((name, i) => ({
-    _id: `fb-${type}-${i + 1}`,
-    name,
-    membershipId: `${prefix}2025${String(i + 1).padStart(3, '0')}`,
-    membershipType: type,
-    academicYear: YRS[0],
-  }));
-
 export const FALLBACK = {
   events: [
     ...['SPARDHA', 'AVEGA', 'HOUR OF CODE', 'TECH TALKS', 'VIVA VVIT'].map((title, i) => ({ _id: `fb-pub-${i}`, title, visibility: 'public' })),
     ...['ACM', 'ACM-W'].map((title, i) => ({ _id: `fb-pri-${i}`, title, visibility: 'private' })),
   ],
-
-  community: [...members(ACM_NAMES, 'acm', 'ACM'), ...members(ACMW_NAMES, 'acmw', 'ACMW')],
 
   blogs: [
     ['Tech & Trends', '2026-04-18', 'Getting Started with Web Development', 'A beginner-friendly guide to setting up your environment and building your first web app.', '#1c3557,#4a78a8'],

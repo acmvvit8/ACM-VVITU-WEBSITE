@@ -216,11 +216,13 @@ function Intro({ onTurn, onDone }) {
       draw(n - B0);
 
       if (n >= GL) I.classList.add('glow');
-      if (n >= PA) I.classList.add('paper');
+      if (n >= PA && !I.classList.contains('paper')) {
+        I.classList.add('paper');
+        cbs.current.onTurn?.();
+      }
 
       if (n >= TU && !I.classList.contains('turn')) {
         I.classList.add('turn');
-        cbs.current.onTurn?.();
       }
 
       if (n >= EN) {

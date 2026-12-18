@@ -36,7 +36,7 @@ export default defineType({
       description: 'Link to the official blog article',
       validation: (Rule) =>
         Rule.required().uri({
-          scheme: ['http', 'https'],
+          scheme: ['https'],
         }),
     }),
 

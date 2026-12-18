@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { NavContext } from './NavContext.jsx';
 import Nav from './components/Nav.jsx';
 import Modal from './components/Modal.jsx';
@@ -7,7 +7,7 @@ import SvgDefs from './components/SvgDefs.jsx';
 import { SECTIONS } from './pages/Pages.jsx';
 import { YRS } from './data/content.js';
 
-// pages reachable by scrolling (wheel / swipe) in this order
+// page order determines the direction of click-driven transitions
 const ORDER = ['home2', 'home', 'about', 'events', 'team', 'community', 'blog', 'calendar', 'contact'];
 
 export default function App() {
@@ -20,6 +20,7 @@ export default function App() {
   const [teamYear, setTeamYear] = useState(YRS[0]);
   const [sub, setSub] = useState(null); // opened sub-event {title, pdfUrl, ...}
   const [mem, setMem] = useState({ kind: 'ACM', sel: -1, year: YRS[0] }); // members timeline (ACM / ACMW)
+  const [eventGroup, setEventGroup] = useState(null);
 
   const curRef = useRef('home2');
   const busy = useRef(true); // locked while the intro plays
@@ -45,6 +46,13 @@ export default function App() {
   }, []);
 
   const open_ = useCallback((id) => go(id, 'open'), [go]);
+  const openEventGroup = useCallback(
+    (group) => {
+      setEventGroup(group);
+      go('events');
+    },
+    [go]
+  );
 
   /* ---- timelines ---- */
   const openTL = useCallback(
@@ -109,60 +117,15 @@ export default function App() {
     busy.current = false;
   }, []);
 
-  /* ---- scroll / swipe past the end of a page to turn it ---- */
-  useEffect(() => {
-    let acc = 0,
-      timer,
-      ty = 0;
-    const page = () => document.getElementById(curRef.current);
-    const onWheel = (e) => {
-      const p = page(),
-        i = ORDER.indexOf(curRef.current);
-      if (!p || i < 0 || busy.current) return;
-      const end = p.scrollTop + p.clientHeight >= p.scrollHeight - 2,
-        top = p.scrollTop <= 0;
-      if (e.deltaY > 0 && end) acc += e.deltaY;
-      else if (e.deltaY < 0 && top) acc += e.deltaY;
-      else acc = 0;
-      if (acc > 160 && i < ORDER.length - 1) {
-        acc = 0;
-        go(ORDER[i + 1]);
-      } else if (acc < -160 && i > 0) {
-        acc = 0;
-        go(ORDER[i - 1]);
-      }
-      clearTimeout(timer);
-      timer = setTimeout(() => (acc = 0), 300);
-    };
-    const onStart = (e) => (ty = e.touches[0].clientY);
-    const onEnd = (e) => {
-      const p = page(),
-        i = ORDER.indexOf(curRef.current),
-        d = ty - e.changedTouches[0].clientY;
-      if (!p || i < 0 || busy.current) return;
-      if (d > 90 && p.scrollTop + p.clientHeight >= p.scrollHeight - 2 && i < ORDER.length - 1) go(ORDER[i + 1]);
-      else if (d < -90 && p.scrollTop <= 0 && i > 0) go(ORDER[i - 1]);
-    };
-    window.addEventListener('wheel', onWheel, { passive: true });
-    window.addEventListener('touchstart', onStart, { passive: true });
-    window.addEventListener('touchend', onEnd, { passive: true });
-    return () => {
-      window.removeEventListener('wheel', onWheel);
-      window.removeEventListener('touchstart', onStart);
-      window.removeEventListener('touchend', onEnd);
-      clearTimeout(timer);
-    };
-  }, [go]);
-
   const value = useMemo(
     () => ({
-      cur, cls, go, open_, openTL, pick, pickTeam, openTeamTL, openMemberTL, pickMember, openSub,
+      cur, cls, go, open_, openEventGroup, eventGroup, setEventGroup, openTL, pick, pickTeam, openTeamTL, openMemberTL, pickMember, openSub,
       tl, teamTl, teamYear, mem, sub,
       modal,
       showModal: (title, text) => setModal({ title, text }),
       closeModal: () => setModal(null),
     }),
-    [cur, cls, go, open_, openTL, pick, pickTeam, openTeamTL, openMemberTL, pickMember, openSub, tl, teamTl, teamYear, mem, sub, modal]
+    [cur, cls, go, open_, openEventGroup, eventGroup, openTL, pick, pickTeam, openTeamTL, openMemberTL, pickMember, openSub, tl, teamTl, teamYear, mem, sub, modal]
   );
 
   return (

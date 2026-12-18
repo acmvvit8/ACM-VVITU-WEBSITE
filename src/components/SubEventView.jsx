@@ -1,4 +1,5 @@
 import { useNav } from '../NavContext.jsx';
+import { getSanityPdfUrl } from '../lib/safeUrls.js';
 
 /* Blank bordered page that shows the selected sub-event's PDF. */
 export default function SubEventView() {
@@ -9,7 +10,7 @@ export default function SubEventView() {
         <h2>Nothing selected</h2>
       </div>
     );
-  const src = sub.pdfUrl;
+  const src = getSanityPdfUrl(sub.pdfUrl);
   return (
     <div className="yd">
       <div className="yd-h">

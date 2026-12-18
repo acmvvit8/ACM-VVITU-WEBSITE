@@ -18,7 +18,12 @@ export default defineType({
       options: { list: ['Talk', 'Workshop', 'Contest', 'Hackathon', 'Meeting', 'Other'] },
       initialValue: 'Other',
     }),
-    defineField({ name: 'link', title: 'Link', type: 'url' }),
+    defineField({
+      name: 'link',
+      title: 'Link',
+      type: 'url',
+      validation: (Rule) => Rule.uri({ scheme: ['https'] }),
+    }),
   ],
   orderings: [{ title: 'Date', name: 'date', by: [{ field: 'date', direction: 'asc' }] }],
   preview: { select: { title: 'title', subtitle: 'date' } },

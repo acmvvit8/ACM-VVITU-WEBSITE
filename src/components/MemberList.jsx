@@ -1,37 +1,10 @@
 
 import { useNav } from '../NavContext.jsx';
-import { YRS, sameName } from '../data/content.js';
-import { useCms } from '../lib/CmsContext.jsx';
+import { YRS } from '../data/content.js';
 
 export default function MemberList({ kind, year = YRS[0] }) {
   const { go } = useNav();
   const w = kind === 'ACMW';
-
-  const { community, teamByYear } = useCms();
-
-  const type = w ? 'acmw' : 'acm';
-
-  const rows = community.filter(
-    (m) =>
-      m.membershipType === type &&
-      m.academicYear === year
-  );
-
-  const cur = teamByYear[year] || {
-    acm: [],
-    acmw: [],
-    heads: [],
-  };
-
-  const team = [
-    ...cur[type],
-    ...cur.heads,
-  ]
-    .filter((m) => m.n && m.n !== 'Name Surname')
-    .map((m) => ({
-      n: m.n,
-      r: m.r,
-    }));
 
   return (
     <>
@@ -124,93 +97,15 @@ export default function MemberList({ kind, year = YRS[0] }) {
           marginTop: 30,
         }}
       >
-        <table
+        <p
           style={{
             width: '100%',
-            borderCollapse: 'collapse',
-            tableLayout: 'fixed',
-            fontSize: '13px',
+            textAlign: 'center',
+            margin: 0,
           }}
         >
-          <thead>
-            <tr>
-              <th style={{ width: '25%' }}>Name</th>
-              <th style={{ width: '15%' }}>Roll No</th>
-              <th style={{ width: '18%' }}>Branch</th>
-              <th style={{ width: '18%' }}>Phone No</th>
-              <th style={{ width: '24%' }}>Membership ID</th>
-            </tr>
-          </thead>
-
-          <tbody>
-            {rows.length === 0 && (
-              <tr>
-                <td
-                  colSpan={5}
-                  style={{
-                    textAlign: 'center',
-                    padding: '20px',
-                  }}
-                >
-                  No members listed for {year} yet.
-                </td>
-              </tr>
-            )}
-
-            {rows.map((row) => {
-              const m = team.find(
-                (p) => sameName(p.n, row.name)
-              );
-
-              return (
-                <tr
-                  key={row._id}
-                  className={m ? 'tr-tm' : undefined}
-                  title={m ? `Team · ${m.r}` : undefined}
-                >
-                  <td
-                    className={m ? 'td-tm' : undefined}
-                    data-r={m?.r}
-                    style={{
-                      wordBreak: 'break-word',
-                      padding: '8px',
-                    }}
-                  >
-                    {row.name}
-
-                    
-                  </td>
-
-                  <td style={{ padding: '8px' }}>
-                    {row.rollNo}
-                  </td>
-
-                  <td
-                    style={{
-                      wordBreak: 'break-word',
-                      padding: '8px',
-                    }}
-                  >
-                    {row.branch}
-                  </td>
-
-                  <td style={{ padding: '8px' }}>
-                    {row.phone || '-'}
-                  </td>
-
-                  <td
-                    style={{
-                      wordBreak: 'break-all',
-                      padding: '8px',
-                    }}
-                  >
-                    {row.membershipId}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+          The member directory is not published publicly.
+        </p>
       </div>
     </>
   );

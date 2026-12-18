@@ -3,6 +3,7 @@ import { useNav } from '../NavContext.jsx';
 import { YRS } from '../data/content.js';
 import { useCms } from '../lib/CmsContext.jsx';
 import { LI, GH, EX } from './icons.jsx';
+import { getHttpsUrl } from '../lib/safeUrls.js';
 
 const TABS = [['acm', 'ACM'], ['acmw', 'ACM-W'], ['heads', 'HEADS']];
 
@@ -22,9 +23,9 @@ const Cards = ({ list }) =>
       <span className="rp">{m.r}</span>
       <div className="lb">{m.l || 'ACM'}</div>
       <div className="ics">
-        <Social href={m.li} icon={LI} label="LinkedIn" />
-        <Social href={m.gh} icon={GH} label="GitHub" />
-        <Social href={m.ex} icon={EX} label="Profile" />
+        <Social href={getHttpsUrl(m.li)} icon={LI} label="LinkedIn" />
+        <Social href={getHttpsUrl(m.gh)} icon={GH} label="GitHub" />
+        <Social href={getHttpsUrl(m.ex)} icon={EX} label="Profile" />
       </div>
     </div>
   ));
@@ -73,7 +74,7 @@ export default function TeamPanel({ year }) {
         ))}
         {!year && (
           <button className="tb tlb" onClick={openTeamTL}>
-            <span>Timeline →</span>
+            <span>Officers Timeline →</span>
           </button>
         )}
       </div>

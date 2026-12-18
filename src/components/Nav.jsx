@@ -4,20 +4,21 @@ import { useNav } from '../NavContext.jsx';
 const ITEMS = [
   ['home home2', 'home2', 'Home'],
   ['about', 'about', 'About'],
-  ['events timeline year subevent', 'events', 'Events'],
-  ['team teamtl tyear', 'team', 'Team'],
+  ['team teamtl tyear', 'team', 'Officers'],
   ['community memtl memyear', 'community', 'Community'],
 ];
 
 export default function Nav() {
-  const { cur, go } = useNav();
+  const { cur, go, openEventGroup, eventGroup } = useNav();
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
+  const [eventsOpen, setEventsOpen] = useState(false);
 
   // close menus whenever the page changes
   useEffect(() => {
     setMenuOpen(false);
     setDdOpen(false);
+    if (cur !== 'events') setEventsOpen(false);
   }, [cur]);
 
   const act = (p) => (p.split(' ').includes(cur) ? 'act' : undefined);
@@ -31,6 +32,41 @@ export default function Nav() {
         {ITEMS.map(([p, target, label]) => (
           <a key={label} className={act(p)} onClick={() => go(target)}>{label}</a>
         ))}
+        <span className={'dd' + (eventsOpen ? ' o' : '')}>
+          <a
+            className={act('events timeline year subevent')}
+            aria-haspopup="true"
+            aria-expanded={eventsOpen}
+            onClick={() => {
+              openEventGroup(null);
+              setEventsOpen((open) => !open);
+            }}
+          >
+            Events ▾
+          </a>
+          <div>
+            <a
+              className={cur === 'events' && eventGroup === 'public' ? 'act' : undefined}
+              onClick={() => {
+                openEventGroup('public');
+                setEventsOpen(false);
+                setMenuOpen(false);
+              }}
+            >
+              Public
+            </a>
+            <a
+              className={cur === 'events' && eventGroup === 'private' ? 'act' : undefined}
+              onClick={() => {
+                openEventGroup('private');
+                setEventsOpen(false);
+                setMenuOpen(false);
+              }}
+            >
+              Private
+            </a>
+          </div>
+        </span>
         <span className={'dd' + (ddOpen ? ' o' : '')} id="dd">
           <a onClick={() => setDdOpen((o) => !o)}>Explore ▾</a>
           <div>

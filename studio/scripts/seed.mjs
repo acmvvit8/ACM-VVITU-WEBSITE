@@ -3,7 +3,7 @@
 // Safe to re-run: documents use fixed ids (createOrReplace).
 import { readFileSync, existsSync } from 'node:fs';
 import { createClient } from '@sanity/client';
-import { MEMBERS, BLOGS, EVENTS, TEAM } from './seed-data.js';
+import { BLOGS, EVENTS, TEAM } from './seed-data.js';
 
 if (existsSync('.env')) {
   readFileSync('.env', 'utf8').split('\n').forEach((l) => {
@@ -32,12 +32,6 @@ Object.entries(TEAM).forEach(([k, list]) => {
     docs.push({ _id: `team-${YEAR}-${k}-${i}`, _type: 'teamMember', name: m.n, role: m.r, team: teamKey[k], academicYear: YEAR, order: (i + 1) * 10 });
   });
 });
-
-['ACM', 'ACMW'].forEach((k) =>
-  MEMBERS[k].forEach((n, i) =>
-    docs.push({ _id: `community-${k.toLowerCase()}-${i + 1}`, _type: 'communityMember', name: n, membershipId: `${k}2025${String(i + 1).padStart(3, '0')}`, membershipType: k.toLowerCase(), academicYear: YEAR })
-  )
-);
 
 const CAT = { 'TECH & TRENDS': 'Tech & Trends', COMMUNITY: 'Community', LEADERSHIP: 'Leadership', EVENTS: 'Events', 'CAMPUS LIFE': 'Campus Life' };
 BLOGS.forEach(([cat, date, title, excerpt]) => {

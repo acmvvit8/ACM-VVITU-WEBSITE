@@ -28,17 +28,6 @@ export const SITE_QUERY = `{
     photo
   },
 
-  "community": *[_type == "communityMember"] | order(name asc) {
-    _id,
-    name,
-    rollNo,
-    branch,
-    phone,
-    membershipId,
-    membershipType,
-    academicYear
-  },
-
   "blogs": *[_type == "blogPost" && published == true] | order(date desc) {
     _id,
     title,

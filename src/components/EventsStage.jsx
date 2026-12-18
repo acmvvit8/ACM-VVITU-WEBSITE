@@ -17,17 +17,24 @@ const Dot = ({ x, y, c }) => <circle className={'lc ' + c} cx={x} cy={y} r="7" /
 const Diamond = ({ x, y }) => <path className="lc l1" d={`M${x} ${y - 6}l6 6-6 6-6-6z`} />;
 
 export default function EventsStage() {
-  const { openTL } = useNav();
+  const { openTL, eventGroup, setEventGroup } = useNav();
   const { events } = useCms();
   const PUBLIC = events.filter((e) => e.visibility === 'public').slice(0, PUB_Y.length).map((e) => e.title);
   const PRIVATE = events.filter((e) => e.visibility === 'private').slice(0, PRI_Y.length).map((e) => e.title);
-  const [s, setS] = useState({ s1: false, po: false, ro: false });
+  const [open, setOpen] = useState(false);
 
-  const toggleOpen = () => setS((v) => (v.s1 ? { s1: false, po: false, ro: false } : { ...v, s1: true }));
-  const togglePublic = () => setS((v) => ({ ...v, po: !v.po, ro: false }));
-  const togglePrivate = () => setS((v) => ({ ...v, ro: !v.ro, po: false }));
+  const toggleOpen = () => setOpen((value) => !value);
+  const toggleGroup = (group) => {
+    setOpen(true);
+    setEventGroup(eventGroup === group ? null : group);
+  };
 
-  const cls = ['stage', s.s1 && 's1', s.po && 'po', s.ro && 'ro'].filter(Boolean).join(' ');
+  const cls = [
+    'stage',
+    (open || eventGroup) && 's1',
+    eventGroup === 'public' && 'po',
+    eventGroup === 'private' && 'ro',
+  ].filter(Boolean).join(' ');
 
   return (
     <div className={cls} id="stage">
@@ -46,10 +53,10 @@ export default function EventsStage() {
         {PRI_C.slice(0, PRIVATE.length).map((y) => <Dot key={y} x={1144} y={y} c="lr" />)}
       </svg>
 
-      <button className="hx bn pub" style={box(222, 200, 513, 75)} onClick={togglePublic}>
+      <button className="hx bn pub" style={box(222, 200, 513, 75)} onClick={() => toggleGroup('public')}>
         <span>Public</span>
       </button>
-      <button className="hx bn pri" style={box(1072, 200, 515, 75)} onClick={togglePrivate}>
+      <button className="hx bn pri" style={box(1072, 200, 515, 75)} onClick={() => toggleGroup('private')}>
         <span>Private</span>
       </button>
 

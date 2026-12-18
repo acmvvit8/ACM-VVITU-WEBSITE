@@ -35,12 +35,12 @@ npm run studio              # http://localhost:3333
 
 ## Sanity (dynamic content only)
 
-Sanity types: `event`, `teamMember`, `communityMember`, `blogPost`, `calendarEvent` (see `studio/schemaTypes`).
+Sanity types: `event`, `teamMember`, `blogPost`, `calendarEvent` (see `studio/schemaTypes`).
 
-`src/data/fallback.js` holds the original hard-coded content. For each content type, if Sanity has
-documents they replace the defaults; if Sanity isn't configured / is loading / has nothing yet, the
-original content is shown, so the page never looks empty. Events fall back per group (public / private),
-members per type (ACM / ACM-W). Static copy (headings, About text, contact details, feature cards) stays in the components.
+`src/data/fallback.js` holds the original hard-coded content. If Sanity isn't configured, is loading,
+or has no documents for a content type, the page uses the built-in content instead. Events fall back
+per group (public / private). Static copy (headings, About text, contact details, feature cards) stays
+in the components.
 
 Notes
 - The CSS `frame` ring exists in the original stylesheet but the original JS strips the class on the first page turn, so it never shows. `components/Page.jsx` keeps that parity (`SHOW_FRAME = false`).
@@ -58,5 +58,10 @@ Notes
 ## Content rules
 
 - **Events** (Events page): *Group* is Public or Private (max 5 each – the diagram has 5 slots; names must be unique). Each event has **Draft PDFs**: one PDF per academic year. On the site: Events → pick the event → pick the year → the PDF opens inside the bordered sheet. Public events show a warning until at least one PDF is uploaded.
-- **Community members**: set *Membership type* (ACM / ACM-W) and *Academic year*. On the site: Community → ACM (or ACM-W) Members → timeline → pick year → that year's members.
+- **Community members**: the member directory is no longer published publicly, and the site does not query member records.
 - **Team**: set *Team* and *Academic year* (Team → Timeline → year).
+
+## Security cleanup
+
+- The member directory has been removed from the public site. To remove identifying fields from existing Sanity `communityMember` documents, first back up any records that must be retained, replace the previously exposed Sanity token with a newly rotated token in `studio/.env`, then run `cd studio && npm run scrub-public-members` to review the dry-run count and `npm run scrub-public-members -- --apply` to apply the cleanup.
+- The production HTML uses a restrictive Content Security Policy. If hosting with custom response headers, also set `Content-Security-Policy` with `frame-ancestors 'none'` because that directive is not effective in a meta policy.

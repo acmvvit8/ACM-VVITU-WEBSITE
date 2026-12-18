@@ -13,7 +13,6 @@ import { FALLBACK } from '../data/fallback.js';
 const EMPTY = {
   events: [],
   team: [],
-  community: [],
   blogs: [],
   calendar: [],
 };
@@ -49,7 +48,6 @@ export function CmsProvider({ children }) {
           ...data,
           events: Array.isArray(data?.events) ? data.events : [],
           team: Array.isArray(data?.team) ? data.team : [],
-          community: Array.isArray(data?.community) ? data.community : [],
           blogs: Array.isArray(data?.blogs) ? data.blogs : [],
           calendar: Array.isArray(data?.calendar) ? data.calendar : [],
         };
@@ -101,20 +99,6 @@ export function CmsProvider({ children }) {
     };
 
     const events = [...group('public'), ...group('private')];
-
-    const members = (type) => {
-      const own = data.community.filter(
-        (member) => member.membershipType === type
-      );
-
-      return own.length
-        ? own
-        : FALLBACK.community.filter(
-            (member) => member.membershipType === type
-          );
-    };
-
-    const community = [...members('acm'), ...members('acmw')];
 
     // Use Sanity blog posts only; do not substitute fallback blog content.
     const blogs = data.blogs;
@@ -204,7 +188,6 @@ export function CmsProvider({ children }) {
       ...data,
       subEventsFor,
       events,
-      community,
       blogs,
       teamByYear,
       calendarByDate: calendar,

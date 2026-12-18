@@ -1,5 +1,6 @@
 import { useCms } from '../lib/CmsContext.jsx';
 import { urlFor } from '../lib/sanity.js';
+import { getHttpsUrl } from '../lib/safeUrls.js';
 
 const formatDate = (date) => {
   if (!date) return '';
@@ -20,9 +21,9 @@ export default function BlogGrid() {
 
   
 
-  const publishedBlogs = blogs.filter(
-    (blog) => blog.published === true && blog.blogUrl
-  );
+  const publishedBlogs = blogs
+    .map((blog) => ({ ...blog, safeUrl: getHttpsUrl(blog.blogUrl) }))
+    .filter((blog) => blog.published === true && blog.safeUrl);
 
   if (loading) {
     return (
@@ -62,7 +63,7 @@ export default function BlogGrid() {
             key={blog._id}
           >
             <a
-              href={blog.blogUrl}
+              href={blog.safeUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Read ${blog.title} on the official blog`}

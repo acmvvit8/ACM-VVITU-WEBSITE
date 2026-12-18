@@ -1,9 +1,4 @@
 // One-time migration data (the content that used to be hard-coded in src/data/content.js)
-const MEMBERS = {
-  ACM: 'Sravya P,Aarav Kumar,Harsha V,Divya S,Rohith Varma,Sneha K,Karthik R,Ananya D,Vikram S,Pooja T'.split(','),
-  ACMW: 'Sahana R,Nandini K,Priya M,Keerthi S,Swetha T,Anjali P,Manasa V,Tejaswini L,Pavani G,Likhitha D'.split(','),
-};
-
 // [category, date, title, summary, gradient colours]
 const BLOGS = [
   ['TECH & TRENDS', 'Apr 18, 2026', 'Getting Started with Web Development', 'A beginner-friendly guide to setting up your environment and building your first web app.', '#1c3557,#4a78a8'],
@@ -36,4 +31,4 @@ const TEAM = {
 
 
 
-export { MEMBERS, BLOGS, EVENTS, TEAM };
+export { BLOGS, EVENTS, TEAM };

@@ -912,7 +912,7 @@ export function Section_team() {
       >
         <p className="teb rv">
           <i />
-          OUR<b>◆</b>TEAM
+          OFFICERS
           <i />
         </p>
 
@@ -947,11 +947,11 @@ export function Section_teamtl() {
           style={{ marginLeft: 'min(7vw,110px)' }}
           onClick={() => go('team', 'back')}
         >
-          <span>←</span> Back to Team
+          <span>←</span> Back to Officers
         </button>
 
         <div style={{ textAlign: 'center', marginTop: '-6px' }}>
-          <p className="eyebrow rv">—— OUR TEAM ——</p>
+          <p className="eyebrow rv">—— OFFICERS ——</p>
 
           <h1
             className="serif rv"
@@ -992,7 +992,7 @@ export function Section_tyear() {
 
         <p className="teb rv">
           <i />
-          OUR<b>◆</b>TEAM<b>◆</b>
+          OFFICERS<b>◆</b>
           <em style={{ fontStyle: 'normal' }}>{teamYear}</em>
           <i />
         </p>
